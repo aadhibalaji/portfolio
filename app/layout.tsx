@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { intro } from "../content";
+import { intro, siteUrl } from "../content";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata: Metadata = { title: intro.name, description: intro.degree };
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: intro.name,
+  description: intro.degree,
+  openGraph: { title: intro.name, description: intro.degree, url: "/", type: "website" },
+  twitter: { card: "summary_large_image" },
+};
 
 // Runs before first paint: saved choice wins, otherwise follow the system.
 const themeScript = `(() => {
@@ -18,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <noscript><style>{".bullets[hidden] { display: block; }"}</style></noscript>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className={inter.className}>{children}</body>
