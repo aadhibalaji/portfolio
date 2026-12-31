@@ -160,7 +160,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line);
 @media (max-width: 480px) {
   .nav a, .nav button { padding: 5px 8px; font-size: 12px; }
   .head header { flex-direction: column; gap: 0; }
-  .head { margin: 0; padding-inline: 4px 0; }
+  .head { margin: 0 0 0 -8px; padding-inline: 14px 0; }
   .bullets { margin-left: 0; }
   dl > div { grid-template-columns: 1fr; gap: 6px; }
 }
