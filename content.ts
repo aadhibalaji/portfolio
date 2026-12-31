@@ -6,7 +6,13 @@ export type Link = { label: string; href: string };
 // Path to a file in public/, or initials when there is no logo file.
 export type Logo = string;
 
+export type MotifId =
+  | "ge" | "wtc" | "cbml" | "wcc"
+  | "surgf" | "chameleon" | "pickleiq" | "turnbyturn"
+  | "madhacks" | "adobe" | "mlx";
+
 export type Experience = {
+  motif: MotifId;
   org: string;
   logo: Logo;
   role: string;
@@ -16,6 +22,7 @@ export type Experience = {
 };
 
 export type Project = {
+  motif: MotifId;
   name: string;
   tagline: string;
   dates: string;
@@ -25,9 +32,19 @@ export type Project = {
   links: Link[];
 };
 
-export type Award = { name: string; logo: Logo; outcome: string; dates: string; caption: string };
+export type Award = {
+  motif: MotifId;
+  name: string;
+  logo: Logo;
+  outcome: string;
+  dates: string;
+  caption: string;
+};
 
 export type SkillGroup = { label: string; items: string[] };
+
+// Public address, used for link previews. Change this when a custom domain is set up.
+export const siteUrl = "https://portfolio-xi-ecru-iv6hr2bvwl.vercel.app";
 
 export const email = "aadhi.balaji07@gmail.com";
 
@@ -57,6 +74,7 @@ export const bioLogos: Record<string, Logo> = {
 
 export const experience: Experience[] = [
   {
+    motif: "ge",
     org: "ge healthcare",
     logo: "/logos/ge.svg",
     role: "software engineering intern, incoming",
@@ -65,6 +83,7 @@ export const experience: Experience[] = [
     bullets: ["joining for **summer 2027** as a software engineering intern"],
   },
   {
+    motif: "wtc",
     org: "wisconsin tech consulting",
     logo: "/logos/wtc.png",
     role: "vp of engineering",
@@ -77,6 +96,7 @@ export const experience: Experience[] = [
     ],
   },
   {
+    motif: "cbml",
     org: "computational biology & ml lab",
     logo: "/logos/uw.svg",
     role: "undergraduate researcher",
@@ -88,6 +108,7 @@ export const experience: Experience[] = [
     ],
   },
   {
+    motif: "wcc",
     org: "wisconsin consulting club",
     logo: "WCC",
     role: "analyst, youtube music team",
@@ -101,6 +122,7 @@ export const experience: Experience[] = [
 
 export const projects: Project[] = [
   {
+    motif: "surgf",
     name: "surg+f",
     tagline: "ctrl+f for surgical video",
     dates: "2026",
@@ -113,6 +135,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    motif: "chameleon",
     name: "project chameleon",
     tagline: "layout engine for ad design",
     dates: "2026",
@@ -122,6 +145,7 @@ export const projects: Project[] = [
     links: [],
   },
   {
+    motif: "pickleiq",
     name: "pickleiq",
     tagline: "ai pickleball coach",
     dates: "apr · oct 2026",
@@ -131,6 +155,7 @@ export const projects: Project[] = [
     links: [{ label: "github", href: "https://github.com/aadhibalaji/PickleIQ" }],
   },
   {
+    motif: "turnbyturn",
     name: "turn by turn",
     tagline: "rubik's cube shortest paths",
     dates: "dec 2026 · in progress",
@@ -145,6 +170,7 @@ export const moreProjects: Link = { label: "more on github", href: github.href }
 
 export const awards: Award[] = [
   {
+    motif: "madhacks",
     name: "madhacks",
     logo: "/tech/databricks.svg",
     outcome: "databricks prize track winner",
@@ -152,6 +178,7 @@ export const awards: Award[] = [
     caption: "**surg+f** · featured on databricks' gallery",
   },
   {
+    motif: "adobe",
     name: "adobe university hackathon",
     logo: "/logos/adobe.svg",
     outcome: "top 3, finals in san jose",
@@ -159,6 +186,7 @@ export const awards: Award[] = [
     caption: "**project chameleon** · layout engine",
   },
   {
+    motif: "mlx",
     name: "ml+x marathon",
     logo: "ML+X",
     outcome: "1st place, brain decoding track",
