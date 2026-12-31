@@ -73,7 +73,7 @@ figcaption { margin-top: 16px; font-size: 13px; line-height: 1.45; text-align: r
 figcaption b { color: var(--accent); }
 
 /* shard: float (zone) > halftone offset + clipped face > sheen */
-.shard-zone { position: relative; --cut: polygon(20% 0, 100% 7%, 80% 100%, 0 90%); animation: float 5.5s ease-in-out infinite; }
+.shard-zone { position: relative; --lean: 20%; --cut: polygon(var(--lean) 0, 100% 7%, calc(100% - var(--lean)) 100%, 0 90%); animation: float 5.5s ease-in-out infinite; }
 .offset { position: absolute; inset: 0; transform: translate(12px, 12px); overflow: hidden; clip-path: var(--cut); background: var(--sage); opacity: 0.55; }
 .offset::before { content: ""; position: absolute; inset: -18px; background: radial-gradient(rgb(23 21 18 / 0.4) 1.2px, transparent 1.3px) 0 0 / 9px 9px; animation: dots 3.2s linear infinite; }
 .shard { position: absolute; inset: 0; overflow: hidden; clip-path: var(--cut); background: var(--forest); }
@@ -84,11 +84,21 @@ figcaption b { color: var(--accent); }
 .shard.b3 { background: #3e6b52; }
 .shard.slice { animation: slice 0.3s cubic-bezier(0.2, 0.9, 0.25, 1); }
 
-/* party list: a banner shard above the rows, moved to the right margin on wide screens */
-.preview { margin: 6px 0 22px; }
-.preview .shard-zone { height: 180px; max-width: 420px; margin: 0 auto; }
-.preview figcaption { text-align: center; }
-.preview .tech { justify-content: center; margin-top: 8px; font-size: 13px; }
+/* party list shard. Three tiers, never hidden:
+   under 700px  sticky banner, 180px
+   700 to 1099  sticky banner, 220px
+   1100 and up  sticky in the right margin
+   The banner pins to the top of the viewport and the nav pill floats over it,
+   so the motif is padded down to clear the pill. */
+.preview { position: sticky; z-index: 5; top: 0; margin: 0 -24px 10px; padding: 10px 24px 12px; background: var(--bg); }
+.preview::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 12px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+.preview .shard-zone { --lean: 44px; height: 180px; }
+.preview .shard svg { padding: 52px 26px 16px; }
+.preview figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
+.preview .tech { font-size: 13px; }
+/* keep focused and tapped rows clear of the pinned banner */
+.head, .row a { scroll-margin-top: 290px; }
+.head button { scroll-margin-top: 305px; }
 .row { padding: 5px 0; border-bottom: 1px solid var(--line); }
 .head { position: relative; isolation: isolate; display: flex; gap: 14px; margin: 0 -4px 0 -14px; padding: 11px 4px 11px 14px; transition: transform 0.18s ease; }
 .head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--forest); transform: skewX(-12deg) scaleX(0); transform-origin: left; transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.25, 1); }
@@ -143,15 +153,24 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line);
 @media (min-width: 640px) {
   .hero { float: right; margin: 0 14px 12px 36px; }
 }
-/* wide enough for shards to leave the column and sit in the right margin */
-@media (min-width: 1280px) {
+@media (min-width: 700px) {
+  .preview .shard-zone { height: 220px; }
+  .preview figcaption { justify-content: space-between; }
+  .head, .row a { scroll-margin-top: 310px; }
+  .head button { scroll-margin-top: 325px; }
+}
+@media (min-width: 1100px) {
+  /* centered, but slides left just enough to leave 262px for the shard */
+  main { margin-left: min(calc(50% - 384px), calc(100% - 1030px)); }
   .hero { float: none; position: absolute; top: 0; left: calc(100% + 32px); margin: 0; }
-  .preview { position: absolute; top: 0; bottom: 0; left: calc(100% + 32px); width: 224px; margin: 0; }
+  .preview { position: absolute; top: 0; bottom: 0; left: calc(100% + 32px); width: 224px; margin: 0; padding: 0; background: none; }
+  .preview::after { content: none; }
   .preview figure { position: sticky; top: 120px; }
-  .preview .shard-zone { height: 165px; }
+  .preview .shard-zone { --lean: 20%; height: 165px; }
   .preview .shard svg { padding: 12px 24px; }
-  .preview figcaption { text-align: right; }
-  .preview .tech { justify-content: flex-end; }
+  .preview figcaption { display: block; }
+  .preview .tech { justify-content: flex-end; margin-top: 8px; }
+  .head, .row a, .head button { scroll-margin-top: 0; }
 }
 @media (min-width: 1440px) {
   .preview { width: 272px; }
@@ -185,7 +204,7 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line);
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(-0.4deg); } 50% { transform: translateY(-8px) rotate(0.5deg); } }
 @keyframes dots { to { transform: translate(18px, 9px); } }
 @keyframes sheen { 0%, 55% { transform: translateX(-55%); } 85%, 100% { transform: translateX(55%); } }
-@keyframes slice { from { clip-path: polygon(20% 0, 20% 0, 0 90%, 0 90%); } to { clip-path: var(--cut); } }
+@keyframes slice { from { clip-path: polygon(var(--lean) 0, var(--lean) 0, 0 90%, 0 90%); } to { clip-path: var(--cut); } }
 @keyframes pop { from { opacity: 0; transform: translateY(6px); } }
 @keyframes ecg { from { stroke-dashoffset: 340; } to { stroke-dashoffset: -340; } }
 @keyframes spin { to { transform: rotate(360deg); } }

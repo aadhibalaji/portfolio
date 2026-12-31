@@ -42,7 +42,7 @@ export function Party({ rows }: { rows: Row[] }) {
             {motifs[current.motif]}
           </Shard>
           <figcaption aria-live="polite">
-            <Rich text={current.caption} />
+            <span><Rich text={current.caption} /></span>
             {current.tech && <Tech items={current.tech} />}
           </figcaption>
         </figure>
@@ -53,7 +53,12 @@ export function Party({ rows }: { rows: Row[] }) {
           className={i === selected ? "row sel" : "row"}
           onMouseEnter={() => select(i)}
           onFocus={() => select(i)}
-          onClick={() => select(i)}
+          onClick={(e) => {
+            select(i);
+            // Closing a row above can pull this one under the pinned banner.
+            const head = e.currentTarget.querySelector(".head");
+            requestAnimationFrame(() => head?.scrollIntoView({ block: "nearest" }));
+          }}
         >
           <div className="head">
             {row.logo && <Tile logo={row.logo} />}
