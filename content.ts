@@ -3,8 +3,12 @@
 
 export type Link = { label: string; href: string };
 
+// Path to a file in public/, or initials when there is no logo file.
+export type Logo = string;
+
 export type Experience = {
   org: string;
+  logo: Logo;
   role: string;
   dates: string;
   caption: string;
@@ -21,7 +25,7 @@ export type Project = {
   links: Link[];
 };
 
-export type Award = { name: string; outcome: string; dates: string; caption: string };
+export type Award = { name: string; logo: Logo; outcome: string; dates: string; caption: string };
 
 export type SkillGroup = { label: string; items: string[] };
 
@@ -43,9 +47,18 @@ export const intro = {
   links: [github, linkedin],
 };
 
+// Mini logos shown before these bold phrases in the bio.
+export const bioLogos: Record<string, Logo> = {
+  "uw–madison": "/logos/uw.svg",
+  "ge healthcare": "/logos/ge.svg",
+  "wisconsin tech consulting": "/logos/wtc.png",
+  "computational biology & ml lab": "/logos/uw.svg",
+};
+
 export const experience: Experience[] = [
   {
     org: "ge healthcare",
+    logo: "/logos/ge.svg",
     role: "software engineering intern, incoming",
     dates: "summer 2027",
     caption: "**incoming** · summer 2027",
@@ -53,6 +66,7 @@ export const experience: Experience[] = [
   },
   {
     org: "wisconsin tech consulting",
+    logo: "/logos/wtc.png",
     role: "vp of engineering",
     dates: "oct 2026 · present",
     caption: "**building it** from the beginning",
@@ -64,6 +78,7 @@ export const experience: Experience[] = [
   },
   {
     org: "computational biology & ml lab",
+    logo: "/logos/uw.svg",
     role: "undergraduate researcher",
     dates: "sep 2025 · present",
     caption: "**research** · uw–madison",
@@ -74,6 +89,7 @@ export const experience: Experience[] = [
   },
   {
     org: "wisconsin consulting club",
+    logo: "WCC",
     role: "analyst, youtube music team",
     dates: "feb · may 2026",
     caption: "**consulting** · client work",
@@ -130,18 +146,21 @@ export const moreProjects: Link = { label: "more on github", href: github.href }
 export const awards: Award[] = [
   {
     name: "madhacks",
+    logo: "/tech/databricks.svg",
     outcome: "databricks prize track winner",
     dates: "2026",
     caption: "**surg+f** · featured on databricks' gallery",
   },
   {
     name: "adobe university hackathon",
+    logo: "/logos/adobe.svg",
     outcome: "top 3, finals in san jose",
     dates: "2026",
     caption: "**project chameleon** · layout engine",
   },
   {
     name: "ml+x marathon",
+    logo: "ML+X",
     outcome: "1st place, brain decoding track",
     dates: "2026",
     caption: "**eeg-to-image** · challenge team",
@@ -154,6 +173,31 @@ export const skills: SkillGroup[] = [
   { label: "web", items: ["react", "next.js", "tailwind", "postgres", "firebase", "supabase"] },
   { label: "cloud + tools", items: ["aws", "docker", "git", "claude code", "cursor", "mcp"] },
 ];
+
+// Icon files in public/tech. Anything not listed (sql, aws, mcp) gets a diamond marker.
+export const techIcons: Record<string, string> = {
+  python: "python",
+  java: "openjdk",
+  typescript: "typescript",
+  javascript: "javascript",
+  r: "r",
+  pytorch: "pytorch",
+  opencv: "opencv",
+  pandas: "pandas",
+  numpy: "numpy",
+  databricks: "databricks",
+  react: "react",
+  "next.js": "nextdotjs",
+  tailwind: "tailwindcss",
+  postgres: "postgresql",
+  firebase: "firebase",
+  supabase: "supabase",
+  docker: "docker",
+  git: "git",
+  claude: "claude",
+  "claude code": "claude",
+  cursor: "cursor",
+};
 
 export const contact = {
   headline: "let's build something",
