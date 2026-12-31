@@ -1,1 +1,10 @@
-./design_handoff_portfolio/
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+.env*
+.DS_Store
+# local list of phrases that must never ship, one per line (see check.mjs)
+.banned-phrases
