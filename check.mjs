@@ -20,7 +20,10 @@ for (const file of files) {
     : readFileSync(file, "utf8");
   const flat = text.toLowerCase().replace(/\s+/g, " ");
   for (const phrase of banned) {
-    if (flat.includes(phrase)) {
+    // Whole words only, so short phrases do not match inside build hashes.
+    const at = flat.split(phrase);
+    const hit = at.slice(1).some((after, i) => !/\w$/.test(at[i]) && !/^\w/.test(after));
+    if (hit || (/^\W/.test(phrase) && at.length > 1)) {
       console.error(`${file}: contains "${phrase}"`);
       failed = true;
     }

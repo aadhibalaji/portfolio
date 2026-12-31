@@ -1,63 +1,11 @@
 import {
-  awards, bioLogos, contact, email, experience, intro, moreProjects, projects, skills, techIcons,
-  type Link, type Logo,
+  awards, bioLogos, contact, email, experience, intro, moreProjects, projects, skills,
 } from "../content";
 import { CopyEmail } from "./copy-email";
 import { Nav } from "./nav";
-
-function Rich({ text, logos = {} }: { text: string; logos?: Record<string, Logo> }) {
-  return text.split("**").map((part, i) => {
-    if (i % 2 === 0) return part;
-    if (!logos[part]) return <b key={i}>{part}</b>;
-    // Keep the logo on the same line as the first word.
-    const [first, ...rest] = part.split(" ");
-    return (
-      <b key={i}>
-        <span className="nowrap">
-          <span className="mini"><img src={logos[part]} alt="" /></span>
-          {first}
-        </span>
-        {rest.length > 0 && ` ${rest.join(" ")}`}
-      </b>
-    );
-  });
-}
-
-function Links({ links }: { links: Link[] }) {
-  if (!links.length) return null;
-  return (
-    <ul className="links">
-      {links.map((l) => (
-        <li key={l.href}><a href={l.href}>{l.label} ↗</a></li>
-      ))}
-    </ul>
-  );
-}
-
-function Tile({ logo }: { logo: Logo }) {
-  return logo.startsWith("/") ? (
-    <span className="tile"><img src={logo} alt="" /></span>
-  ) : (
-    <span className="tile initials" aria-hidden="true">{logo}</span>
-  );
-}
-
-function Tech({ items }: { items: string[] }) {
-  return (
-    <ul className="tech">
-      {items.map((name) => (
-        <li key={name}>
-          {techIcons[name] ? (
-            <img src={`/tech/${techIcons[name]}.svg`} alt="" width={16} height={16} />
-          ) : (
-            <i className="diamond" />
-          )}
-          {name}
-        </li>
-      ))}
-    </ul>
-  );
-}
+import { Party } from "./party";
+import { Shard } from "./shard";
+import { Links, Rich, Tech } from "./ui";
 
 function Heading({ n, label }: { n: string; label: string }) {
   return (
@@ -78,9 +26,9 @@ export default function Home() {
           <h1>{intro.name}</h1>
           <p className="muted">{intro.degree}</p>
           <figure className="hero">
-            <div className="shard">
+            <Shard>
               <img src="/hero-photo.jpg" alt={`portrait of ${intro.name}`} width={560} height={612} />
-            </div>
+            </Shard>
             <span className="vlabel" aria-hidden="true">{intro.name}</span>
             <figcaption><Rich text={intro.caption} /></figcaption>
           </figure>
@@ -93,44 +41,22 @@ export default function Home() {
 
         <section id="experience">
           <Heading n="02" label="experience" />
-          {experience.map((e) => (
-            <article className="row" key={e.org}>
-              <Tile logo={e.logo} />
-              <div>
-                <header><h3>{e.org}</h3><span className="muted">{e.dates}</span></header>
-                <p className="muted">{e.role}</p>
-                <ul className="bullets">{e.bullets.map((b) => <li key={b}><Rich text={b} /></li>)}</ul>
-              </div>
-            </article>
-          ))}
+          <Party
+            rows={experience.map((e) => ({ ...e, title: e.org, sub: e.role }))}
+          />
         </section>
 
         <section id="projects">
           <Heading n="03" label="projects" />
-          {projects.map((p) => (
-            <article className="row" key={p.name}>
-              <div>
-                <header><h3>{p.name}</h3><span className="muted">{p.dates}</span></header>
-                <p className="muted">{p.tagline}</p>
-                <p className="body"><Rich text={p.line} /></p>
-                <div className="meta"><Tech items={p.tech} /><Links links={p.links} /></div>
-              </div>
-            </article>
-          ))}
-          <div className="row"><Links links={[moreProjects]} /></div>
+          <Party
+            rows={projects.map((p) => ({ ...p, title: p.name, sub: p.tagline }))}
+          />
+          <div className="more"><Links links={[moreProjects]} /></div>
         </section>
 
         <section id="awards">
           <Heading n="04" label="awards" />
-          {awards.map((a) => (
-            <article className="row" key={a.name}>
-              <Tile logo={a.logo} />
-              <div>
-                <header><h3>{a.name}</h3><span className="muted">{a.dates}</span></header>
-                <p className="outcome">{a.outcome}</p>
-              </div>
-            </article>
-          ))}
+          <Party rows={awards.map((a) => ({ ...a, title: a.name }))} />
         </section>
 
         <section id="skills">
