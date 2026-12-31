@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light;
+  --forest: #1e4d3b;
+  --cream: #f4efe4;
+  --bg: #f4efe4;
+  --text: #171512;
+  --body: #4c473c;
+  --muted: #6f6a5e;
+  --accent: #1e4d3b;
+  --line: #d8c9a8;
+  --underline: #a8b8a5;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171512;
+  --text: #f4efe4;
+  --body: #cfc6b2;
+  --muted: #a8b8a5;
+  --accent: #a8b8a5;
+  --line: #3a362e;
+  --underline: #3e6b52;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+ul { list-style: none; }
+a { color: inherit; }
+img { display: block; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+main { max-width: 768px; margin: 0 auto; padding: 116px 24px 40px; }
+section { position: relative; margin-bottom: 88px; }
+#contact { margin-bottom: 0; }
+
+/* type */
+h1, h2, .num { transform: skewX(-6deg); transform-origin: left; }
+h1 { font-size: clamp(42px, 9vw, 60px); line-height: 1.02; font-weight: 800; letter-spacing: -0.025em; margin: 4px 0 8px; }
+h2 { font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 14px; }
+h2.big { font-size: clamp(36px, 8vw, 48px); }
+h3 { font-size: 17px; line-height: 1.4; font-weight: 700; }
+.kick { font-size: 13px; font-weight: 800; color: var(--accent); }
+.num { display: inline-block; }
+.muted { font-size: 14px; color: var(--muted); }
+.body { color: var(--body); }
+.body b, .bullets b { color: var(--text); font-weight: 700; }
+.outcome { font-size: 14px; font-weight: 800; color: var(--accent); }
+.nowrap { white-space: nowrap; }
+
+/* nav */
+.nav { position: fixed; z-index: 10; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 18px rgb(23 21 18 / 0.1); }
+.nav a, .nav button { padding: 5px 13px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.nav a:hover, .nav button:hover { color: var(--text); }
+.nav a[aria-current] { background: var(--forest); color: var(--cream); }
+.nav button { color: var(--accent); }
+
+/* hero */
+#home .body { margin-top: 14px; }
+.hero { position: relative; width: 220px; margin: 24px auto; }
+.shard { height: 330px; clip-path: polygon(24% 0, 100% 5%, 76% 100%, 0 93%); background: var(--forest); }
+.shard img { width: 100%; height: 100%; object-fit: cover; object-position: 35% center; }
+.vlabel { position: absolute; top: 40px; right: -18px; writing-mode: vertical-rl; font-size: 10px; line-height: 1; font-weight: 800; letter-spacing: 0.24em; color: var(--accent); }
+.hero figcaption { margin-top: 12px; font-size: 13px; line-height: 1.45; text-align: right; color: var(--muted); }
+
+/* rows */
+.row { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.row > div { flex: 1; min-width: 0; }
+.row header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.row header .muted { white-space: nowrap; font-size: 13px; }
+.row .body { margin-top: 8px; font-size: 15px; }
+.bullets { margin-top: 10px; }
+.bullets li { position: relative; padding-left: 16px; margin-bottom: 6px; font-size: 15px; color: var(--body); }
+.bullets li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin-top: 12px; }
+
+/* logos: white tiles so brand colors hold up in both themes */
+.tile { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-top: 2px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 9px; }
+.tile img { width: 30px; height: 30px; object-fit: contain; }
+.tile.initials { padding: 0; background: #171512; color: var(--cream); font-size: 11px; font-weight: 800; }
+.mini { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 5px; vertical-align: -4px; background: #fff; border: 1px solid var(--line); border-radius: 5px; }
+.mini img { width: 16px; height: 16px; object-fit: contain; }
+.tech { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.tech li { display: inline-flex; align-items: center; gap: 7px; }
+.diamond { width: 7px; height: 7px; margin: 0 4px; background: var(--underline); transform: rotate(45deg); }
+/* near-black icons would vanish on ink */
+[data-theme="dark"] :is([src*="nextdotjs"], [src*="cursor"], [src*="openjdk"], [src*="pandas"], [src*="numpy"]) { filter: brightness(0) invert(0.93); }
+
+/* skills */
+dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+dt { font-size: 13px; font-weight: 800; color: var(--accent); }
+
+/* actions */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 24px; }
+/* the notch is on ::before so it does not clip the focus outline */
+.copy { position: relative; isolation: isolate; padding: 11px 20px; border: 0; background: none; color: var(--cream); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.copy::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--forest); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; font-weight: 700; }
+.links a { text-decoration: none; border-bottom: 2px solid var(--underline); }
+.links a:hover { border-color: var(--accent); }
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+
+@media (min-width: 640px) {
+  .hero { float: right; margin: 0 14px 12px 36px; }
+}
+/* wide enough for the shard to leave the column and sit in the right margin */
+@media (min-width: 1280px) {
+  .hero { float: none; position: absolute; top: 0; left: calc(100% + 28px); margin: 0; }
+}
+@media (max-width: 480px) {
+  .nav a, .nav button { padding: 5px 8px; font-size: 12px; }
+  .row header { flex-direction: column; gap: 0; }
+  dl > div { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
