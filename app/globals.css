@@ -1,5 +1,6 @@
 :root {
   color-scheme: light;
+  --nav: 46px;
   --forest: #1e4d3b;
   --sage: #a8b8a5;
   --shard-ink: #171512;
@@ -12,6 +13,7 @@
   --accent: #1e4d3b;
   --line: #d8c9a8;
   --underline: #a8b8a5;
+  --tab: rgb(30 77 59 / 0.45);
 }
 [data-theme="dark"] {
   color-scheme: dark;
@@ -24,10 +26,11 @@
   --accent: #a8b8a5;
   --line: #3a362e;
   --underline: #3e6b52;
+  --tab: rgb(168 184 165 / 0.45);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 24px); }
 body { background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 /* faint drifting diagonals behind the page */
 body::before { content: ""; position: fixed; inset: -10% -80px; z-index: -1; background: repeating-linear-gradient(115deg, transparent 0 46px, var(--hatch) 46px 47px); animation: drift 16s linear infinite; pointer-events: none; }
@@ -36,7 +39,7 @@ a { color: inherit; }
 img { display: block; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-main { max-width: 768px; margin: 0 auto; padding: 116px 24px 40px; }
+main { max-width: 768px; margin: 0 auto; padding: 100px 24px 40px; }
 section { position: relative; margin-bottom: 88px; }
 #contact { margin-bottom: 0; }
 /* diagonal hairline between sections */
@@ -56,12 +59,20 @@ h3 { font-size: 17px; line-height: 1.4; font-weight: 700; }
 .outcome { font-size: 14px; font-weight: 800; color: var(--accent); }
 .nowrap { white-space: nowrap; }
 
-/* nav */
-.nav { position: fixed; z-index: 10; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 5px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 18px rgb(23 21 18 / 0.1); }
-.nav a, .nav button { padding: 5px 13px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
-.nav a:hover, .nav button:hover { color: var(--text); }
-.nav a[aria-current] { background: var(--forest); color: var(--cream); }
-.nav button { color: var(--accent); }
+/* nav: skewed menu tabs hanging from the top edge */
+.nav { position: fixed; z-index: 10; inset: 0 0 auto; height: var(--nav); background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 8px; max-width: 768px; height: 100%; margin: 0 auto; padding: 0 30px; }
+.tabs :is(a, button) { position: relative; isolation: isolate; height: 100%; padding: 6px 14px 0; border: 0; background: none; color: var(--text); font: inherit; font-size: 13px; line-height: 20px; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.tabs a::before { content: ""; position: absolute; z-index: -1; inset: -1px 0 auto; height: 33px; border: 1px solid var(--tab); background: var(--bg); transform: skewX(-12deg); transition: height 0.18s ease, background 0.18s ease; }
+.tabs a:hover::before { height: 37px; }
+.tabs a[aria-current] { padding-top: 11px; color: var(--cream); }
+.tabs a[aria-current]::before { height: 42px; background: var(--forest); border-color: var(--forest); }
+.tab-num { margin-right: 3px; color: var(--accent); font-size: 11px; font-style: italic; }
+.tabs a[aria-current] .tab-num { color: var(--sage); }
+.tabs button { width: 32px; margin-left: auto; padding: 0; color: var(--cream); text-align: center; }
+.tabs button::before { content: ""; position: absolute; z-index: -1; inset: 8px 1px; background: var(--forest); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%); }
+.tabs :focus-visible { outline-color: currentColor; outline-offset: -4px; }
+.tabs button:focus-visible { outline-color: var(--accent); outline-offset: -3px; }
 
 /* hero */
 #home .body { margin-top: 14px; }
@@ -179,8 +190,11 @@ footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--line);
   .preview { width: 272px; }
   .preview .shard-zone { height: 205px; }
 }
+/* tabs compress: numbers go first, labels always stay */
+@media (max-width: 639px) { .tab-num { display: none; } }
 @media (max-width: 480px) {
-  .nav a, .nav button { padding: 5px 8px; font-size: 12px; }
+  .tabs { gap: 5px; padding: 0 12px 0 16px; }
+  .tabs a { padding-inline: 8px; font-size: 12px; }
   .head header { flex-direction: column; gap: 0; }
   .head { margin: 0 0 0 -8px; padding-inline: 14px 0; }
   .bullets { margin-left: 0; }

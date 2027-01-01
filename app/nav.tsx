@@ -28,12 +28,14 @@ export function Nav() {
 
   return (
     <nav className="nav" aria-label="sections">
-      {sections.map((id) => (
-        <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
-          {id}
-        </a>
-      ))}
-      <button type="button" onClick={toggleTheme} aria-label="toggle dark mode">◐</button>
+      <div className="tabs">
+        {sections.map((id, i) => (
+          <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+            <span className="tab-num">0{i + 1} </span>{id}
+          </a>
+        ))}
+        <button type="button" onClick={toggleTheme} aria-label="toggle dark mode">◐</button>
+      </div>
     </nav>
   );
 }
