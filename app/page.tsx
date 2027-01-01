@@ -25,13 +25,12 @@ export default function Home() {
           <p className="kick"><span className="num">01</span> · intro</p>
           <h1>{intro.name}</h1>
           <p className="muted">{intro.degree}</p>
-          <figure className="hero">
+          <div className="hero">
             <Shard>
               <img src="/hero-photo.jpg" alt={`portrait of ${intro.name}`} width={560} height={612} />
             </Shard>
             <span className="vlabel" aria-hidden="true">{intro.name}</span>
-            <figcaption><Rich text={intro.caption} /></figcaption>
-          </figure>
+          </div>
           {intro.bio.map((p) => <p className="body" key={p}><Rich text={p} logos={bioLogos} /></p>)}
           <div className="actions">
             <CopyEmail email={email} />
@@ -49,7 +48,7 @@ export default function Home() {
         <section id="projects">
           <Heading n="03" label="projects" />
           <Party
-            rows={projects.map((p) => ({ ...p, title: p.name, sub: p.tagline }))}
+            rows={projects.map((p) => ({ ...p, title: p.name, sub: p.affiliation, caption: p.proof }))}
           />
           <div className="more"><Links links={[moreProjects]} /></div>
         </section>
