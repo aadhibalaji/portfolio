@@ -157,8 +157,10 @@ figcaption b { color: var(--accent); }
 .sel .head img[src*="/adobe."] { filter: brightness(0) invert(0.95); }
 /* ge stays purple everywhere; the round cream fill shows only through its gaps and as a thin rim */
 :is([data-theme="dark"], .sel .head) img[src*="/ge."] { padding: 1px; background: var(--cream); border-radius: 50%; }
-/* wtc and wcc are used as supplied, so they get a cream backing where their dark colors would vanish */
-:is([data-theme="dark"], .sel .head) img:is([src*="wtc"], [src*="wcc"]) { background: var(--cream); border-radius: 7px; }
+/* the wtc logo is used as supplied, so it gets a cream backing where its black letters would vanish */
+:is([data-theme="dark"], .sel .head) img[src*="wtc"] { background: var(--cream); border-radius: 7px; }
+/* wcc always sits on white, like on the club's own site */
+img[src*="wcc"] { background: #fff; border-radius: 4px; }
 .mini[src*="wtc"] { padding: 1px; }
 :is([data-theme="dark"]) .mini[src*="wtc"] { border-radius: 4px; }
 
