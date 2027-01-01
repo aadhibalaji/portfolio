@@ -153,8 +153,10 @@ figcaption b { color: var(--accent); }
 .tech li { display: inline-flex; align-items: center; gap: 7px; }
 .diamond { width: 7px; height: 7px; margin: 0 4px; background: var(--underline); transform: rotate(45deg); }
 /* single-color marks too dark for ink or forest switch to their light version */
-[data-theme="dark"] img:is([src*="/ge."], [src*="nextdotjs"], [src*="cursor"], [src*="openjdk"], [src*="pandas"], [src*="numpy"], [src*="opencv"]),
-.sel .head img:is([src*="/ge."], [src*="/adobe."]) { filter: brightness(0) invert(0.95); }
+[data-theme="dark"] img:is([src*="nextdotjs"], [src*="cursor"], [src*="openjdk"], [src*="pandas"], [src*="numpy"], [src*="opencv"]),
+.sel .head img[src*="/adobe."] { filter: brightness(0) invert(0.95); }
+/* ge stays purple everywhere; the round cream fill shows only through its gaps and as a thin rim */
+:is([data-theme="dark"], .sel .head) img[src*="/ge."] { padding: 1px; background: var(--cream); border-radius: 50%; }
 /* the wtc logo is used as supplied, so it gets a cream backing where its black letters would vanish */
 :is([data-theme="dark"], .sel .head) img[src*="wtc"] { background: var(--cream); border-radius: 7px; }
 .mini[src*="wtc"] { padding: 1px; }
