@@ -188,23 +188,26 @@ export const awards: Award[] = [
 
 export const skills: SkillGroup[] = [
   { label: "languages", items: ["python", "java", "typescript", "javascript", "sql", "r"] },
-  { label: "ml + data", items: ["pytorch", "opencv", "pandas", "numpy", "databricks"] },
+  { label: "ml + data", items: ["pytorch", "opencv", "pandas", "numpy", "databricks", "mlflow", "hugging face"] },
   { label: "web", items: ["react", "next.js", "tailwind", "postgres", "firebase", "supabase"] },
   { label: "cloud + tools", items: ["aws", "docker", "git", "claude code", "cursor", "mcp"] },
 ];
 
-// Icon files in public/tech. Anything not listed (sql, mcp) gets a diamond marker.
+// Icon files in public/tech. Anything not listed (mcp) gets a diamond marker.
 export const techIcons: Record<string, string> = {
   python: "python",
   java: "java",
   typescript: "typescript",
   javascript: "javascript",
+  sql: "database",
   r: "r",
   pytorch: "pytorch",
   opencv: "opencv",
   pandas: "pandas",
   numpy: "numpy",
   databricks: "databricks",
+  mlflow: "mlflow",
+  "hugging face": "huggingface",
   react: "react",
   "next.js": "nextdotjs",
   tailwind: "tailwindcss",
