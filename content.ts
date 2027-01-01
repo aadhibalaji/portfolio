@@ -179,7 +179,7 @@ export const awards: Award[] = [
   {
     motif: "mlx",
     name: "ml+x marathon",
-    logo: "ML+X",
+    logo: "/logos/mlx.png",
     outcome: "1st place, brain decoding track",
     dates: "2026",
     caption: "**eeg-to-image** · challenge team",
