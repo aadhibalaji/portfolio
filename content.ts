@@ -60,7 +60,6 @@ export const intro = {
     "i've been building **wisconsin tech consulting** from the very beginning and now lead its engineering as **vp of engineering**: technical direction, the systems we recruit and train analysts with, mentoring the engineers coming up behind me. i also do ml research in the **computational biology & ml lab**.",
     "i build where engineering meets the people using it: an ai coach with a commercial pickleball facility, award-winning tools for medical students and designers. part technical, part organizational is my favorite kind of problem. outside of that: aquariums, smooth r&b, and **@aadhi.codes**.",
   ],
-  caption: "party leader · shard switches per section below",
   links: [github, linkedin],
 };
 
