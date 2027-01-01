@@ -108,7 +108,7 @@ export const experience: Experience[] = [
   {
     motif: "wcc",
     org: "wisconsin consulting club",
-    logo: "WCC",
+    logo: "/logos/wcc.png",
     role: "analyst, youtube music team",
     dates: "feb · may 2026",
     caption: "**consulting** · client work",
