@@ -9,7 +9,7 @@ export function Rich({ text, logos = {} }: { text: string; logos?: Record<string
     return (
       <b key={i}>
         <span className="nowrap">
-          <span className="mini"><img src={logos[part]} alt="" /></span>
+          <img className="mini" src={logos[part]} alt="" />
           {first}
         </span>
         {rest.length > 0 && ` ${rest.join(" ")}`}
@@ -31,7 +31,7 @@ export function Links({ links }: { links: Link[] }) {
 
 export function Tile({ logo }: { logo: Logo }) {
   return logo.startsWith("/") ? (
-    <span className="tile"><img src={logo} alt="" /></span>
+    <img className="tile" src={logo} alt="" />
   ) : (
     <span className="tile initials" aria-hidden="true">{logo}</span>
   );

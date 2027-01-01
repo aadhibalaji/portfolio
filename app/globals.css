@@ -124,17 +124,20 @@ figcaption b { color: var(--accent); }
 .bullets li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
 .more { padding: 16px 0; border-bottom: 1px solid var(--line); }
 
-/* logos: white tiles so brand colors hold up in both themes */
-.tile { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-top: 2px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 9px; }
-.tile img { width: 30px; height: 30px; object-fit: contain; }
-.tile.initials { padding: 0; background: #171512; color: var(--cream); font-size: 11px; font-weight: 800; }
-.mini { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 5px; vertical-align: -4px; background: #fff; border: 1px solid var(--line); border-radius: 5px; }
-.mini img { width: 16px; height: 16px; object-fit: contain; }
+/* logos sit straight on the page, no tile behind them */
+.tile { flex: none; width: 40px; height: 40px; margin-top: 2px; padding: 3px; object-fit: contain; }
+.tile.initials { display: grid; place-items: center; padding: 0; background: #171512; border: 1px solid var(--line); border-radius: 9px; color: var(--cream); font-size: 11px; font-weight: 800; }
+.mini { display: inline-block; width: 20px; height: 20px; margin-right: 5px; vertical-align: -4px; object-fit: contain; }
 .tech { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
 .tech li { display: inline-flex; align-items: center; gap: 7px; }
 .diamond { width: 7px; height: 7px; margin: 0 4px; background: var(--underline); transform: rotate(45deg); }
-/* near-black icons would vanish on ink */
-[data-theme="dark"] :is([src*="nextdotjs"], [src*="cursor"], [src*="openjdk"], [src*="pandas"], [src*="numpy"]) { filter: brightness(0) invert(0.93); }
+/* single-color marks too dark for ink or forest switch to their light version */
+[data-theme="dark"] img:is([src*="/ge."], [src*="nextdotjs"], [src*="cursor"], [src*="openjdk"], [src*="pandas"], [src*="numpy"], [src*="opencv"]),
+.sel .head img:is([src*="/ge."], [src*="/adobe."]) { filter: brightness(0) invert(0.95); }
+/* the wtc logo is used as supplied, so it gets a cream backing where its black letters would vanish */
+:is([data-theme="dark"], .sel .head) img[src*="wtc"] { background: var(--cream); border-radius: 7px; }
+.mini[src*="wtc"] { padding: 1px; }
+:is([data-theme="dark"]) .mini[src*="wtc"] { border-radius: 4px; }
 
 /* skills */
 dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
