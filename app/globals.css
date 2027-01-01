@@ -151,9 +151,12 @@ figcaption b { color: var(--accent); }
 .mini { display: inline-block; width: 20px; height: 20px; margin-right: 5px; vertical-align: -4px; object-fit: contain; }
 .tech { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
 .tech li { display: inline-flex; align-items: center; gap: 7px; }
+/* aws is a wide mark; dark mode uses its white-letter version */
+.tech img[src*="/aws"] { width: 24px; }
+[data-theme="dark"] .tech img[src*="/aws"] { content: url("/tech/aws-dark.svg"); }
 .diamond { width: 7px; height: 7px; margin: 0 4px; background: var(--underline); transform: rotate(45deg); }
 /* single-color marks too dark for ink or forest switch to their light version */
-[data-theme="dark"] img:is([src*="nextdotjs"], [src*="cursor"], [src*="openjdk"], [src*="pandas"], [src*="numpy"], [src*="opencv"]),
+[data-theme="dark"] img:is([src*="nextdotjs"], [src*="cursor"], [src*="pandas"], [src*="numpy"], [src*="opencv"]),
 .sel .head img[src*="/adobe."] { filter: brightness(0) invert(0.95); }
 /* ge stays purple everywhere; the round cream fill shows only through its gaps and as a thin rim */
 :is([data-theme="dark"], .sel .head) img[src*="/ge."] { padding: 1px; background: var(--cream); border-radius: 50%; }

@@ -193,10 +193,10 @@ export const skills: SkillGroup[] = [
   { label: "cloud + tools", items: ["aws", "docker", "git", "claude code", "cursor", "mcp"] },
 ];
 
-// Icon files in public/tech. Anything not listed (sql, aws, mcp) gets a diamond marker.
+// Icon files in public/tech. Anything not listed (sql, mcp) gets a diamond marker.
 export const techIcons: Record<string, string> = {
   python: "python",
-  java: "openjdk",
+  java: "java",
   typescript: "typescript",
   javascript: "javascript",
   r: "r",
@@ -211,6 +211,7 @@ export const techIcons: Record<string, string> = {
   postgres: "postgresql",
   firebase: "firebase",
   supabase: "supabase",
+  aws: "aws",
   docker: "docker",
   git: "git",
   claude: "claude",
