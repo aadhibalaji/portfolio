@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type MouseEvent } from "react";
-import type { Link, Logo, MotifId } from "../content";
+import { inlineLogos, type Link, type Logo, type MotifId } from "../content";
 import { motifs } from "./motifs";
 import { Shard } from "./shard";
 import { Rich, Tech, Tile } from "./ui";
@@ -104,7 +104,7 @@ export function Party({ rows }: { rows: Row[] }) {
             )}
             {row.bullets && (
               <ul className="bullets" id={`${id}-${i}`} hidden={i !== selected}>
-                {row.bullets.map((b) => <li key={b}><Rich text={b} /></li>)}
+                {row.bullets.map((b) => <li key={b}><Rich text={b} logos={inlineLogos} /></li>)}
               </ul>
             )}
           </>

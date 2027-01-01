@@ -62,12 +62,13 @@ export const intro = {
   links: [github, linkedin],
 };
 
-// Mini logos shown before these bold phrases in the bio.
-export const bioLogos: Record<string, Logo> = {
+// Mini logos shown before these bold phrases in the bio and the experience bullets.
+export const inlineLogos: Record<string, Logo> = {
   "uw–madison": "/logos/uw.svg",
   "ge healthcare": "/logos/ge.svg",
   "wisconsin tech consulting": "/logos/wtc.png",
   "computational biology & ml lab": "/logos/uw.svg",
+  "youtube music's": "/logos/youtube.svg",
 };
 
 export const experience: Experience[] = [
@@ -86,7 +87,7 @@ export const experience: Experience[] = [
     logo: "/logos/wtc.png",
     role: "vp of engineering",
     dates: "oct 2026 · present",
-    caption: "**building it** from the beginning",
+    caption: "**consulting** · leadership",
     bullets: [
       "building the org with peers **from the very beginning**, now setting technical direction across client projects",
       "building the **recruitment system** and **analyst training program** that scale how we hire and develop engineers",
@@ -108,7 +109,7 @@ export const experience: Experience[] = [
   {
     motif: "wcc",
     org: "wisconsin consulting club",
-    logo: "WCC",
+    logo: "/logos/wcc.png",
     role: "analyst, youtube music team",
     dates: "feb · may 2026",
     caption: "**consulting** · client work",
@@ -179,7 +180,7 @@ export const awards: Award[] = [
   {
     motif: "mlx",
     name: "ml+x marathon",
-    logo: "ML+X",
+    logo: "/logos/mlx.png",
     outcome: "1st place, brain decoding track",
     dates: "2026",
     caption: "**eeg-to-image** · challenge team",
@@ -188,29 +189,33 @@ export const awards: Award[] = [
 
 export const skills: SkillGroup[] = [
   { label: "languages", items: ["python", "java", "typescript", "javascript", "sql", "r"] },
-  { label: "ml + data", items: ["pytorch", "opencv", "pandas", "numpy", "databricks"] },
+  { label: "ml + data", items: ["pytorch", "opencv", "pandas", "numpy", "databricks", "mlflow", "hugging face"] },
   { label: "web", items: ["react", "next.js", "tailwind", "postgres", "firebase", "supabase"] },
   { label: "cloud + tools", items: ["aws", "docker", "git", "claude code", "cursor", "mcp"] },
 ];
 
-// Icon files in public/tech. Anything not listed (sql, aws, mcp) gets a diamond marker.
+// Icon files in public/tech. Anything not listed (mcp) gets a diamond marker.
 export const techIcons: Record<string, string> = {
   python: "python",
-  java: "openjdk",
+  java: "java",
   typescript: "typescript",
   javascript: "javascript",
+  sql: "database",
   r: "r",
   pytorch: "pytorch",
   opencv: "opencv",
   pandas: "pandas",
   numpy: "numpy",
   databricks: "databricks",
+  mlflow: "mlflow",
+  "hugging face": "huggingface",
   react: "react",
   "next.js": "nextdotjs",
   tailwind: "tailwindcss",
   postgres: "postgresql",
   firebase: "firebase",
   supabase: "supabase",
+  aws: "aws",
   docker: "docker",
   git: "git",
   claude: "claude",
