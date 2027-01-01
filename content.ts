@@ -43,8 +43,8 @@ export type Award = {
 
 export type SkillGroup = { label: string; items: string[] };
 
-// Public address, used for link previews. Change this when a custom domain is set up.
-export const siteUrl = "https://portfolio-xi-ecru-iv6hr2bvwl.vercel.app";
+// Public address, used for link previews. Change this if the domain changes.
+export const siteUrl = "https://aadhib07.vercel.app";
 
 export const email = "aadhi.balaji07@gmail.com";
 
