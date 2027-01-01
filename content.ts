@@ -87,7 +87,7 @@ export const experience: Experience[] = [
     logo: "/logos/wtc.png",
     role: "vp of engineering",
     dates: "oct 2026 · present",
-    caption: "**building it** from the beginning",
+    caption: "**consulting** · leadership",
     bullets: [
       "building the org with peers **from the very beginning**, now setting technical direction across client projects",
       "building the **recruitment system** and **analyst training program** that scale how we hire and develop engineers",
