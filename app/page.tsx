@@ -1,5 +1,5 @@
 import {
-  awards, bioLogos, contact, email, experience, intro, moreProjects, projects, skills,
+  awards, inlineLogos, contact, email, experience, intro, moreProjects, projects, skills,
 } from "../content";
 import { CopyEmail } from "./copy-email";
 import { Nav } from "./nav";
@@ -31,7 +31,7 @@ export default function Home() {
             </Shard>
             <span className="vlabel" aria-hidden="true">{intro.name}</span>
           </div>
-          {intro.bio.map((p) => <p className="body" key={p}><Rich text={p} logos={bioLogos} /></p>)}
+          {intro.bio.map((p) => <p className="body" key={p}><Rich text={p} logos={inlineLogos} /></p>)}
           <div className="actions">
             <CopyEmail email={email} />
             <Links links={intro.links} />

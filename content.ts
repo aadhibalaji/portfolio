@@ -62,12 +62,13 @@ export const intro = {
   links: [github, linkedin],
 };
 
-// Mini logos shown before these bold phrases in the bio.
-export const bioLogos: Record<string, Logo> = {
+// Mini logos shown before these bold phrases in the bio and the experience bullets.
+export const inlineLogos: Record<string, Logo> = {
   "uw–madison": "/logos/uw.svg",
   "ge healthcare": "/logos/ge.svg",
   "wisconsin tech consulting": "/logos/wtc.png",
   "computational biology & ml lab": "/logos/uw.svg",
+  "youtube music's": "/logos/youtube.svg",
 };
 
 export const experience: Experience[] = [
