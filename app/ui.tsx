@@ -23,7 +23,7 @@ export function Links({ links }: { links: Link[] }) {
   return (
     <ul className="links">
       {links.map((l) => (
-        <li key={l.href}><a href={l.href}>{l.label} ↗</a></li>
+        <li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a></li>
       ))}
     </ul>
   );

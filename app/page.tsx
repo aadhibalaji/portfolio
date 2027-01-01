@@ -48,7 +48,7 @@ export default function Home() {
         <section id="projects">
           <Heading n="03" label="projects" />
           <Party
-            rows={projects.map((p) => ({ ...p, title: p.name, sub: p.tagline }))}
+            rows={projects.map((p) => ({ ...p, title: p.name, sub: p.affiliation, caption: p.proof }))}
           />
           <div className="more"><Links links={[moreProjects]} /></div>
         </section>

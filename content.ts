@@ -24,12 +24,11 @@ export type Experience = {
 export type Project = {
   motif: MotifId;
   name: string;
-  tagline: string;
-  dates: string;
-  caption: string;
-  line: string;
+  affiliation: string;
+  description: string;
+  proof: string; // shown under the shard
   tech: string[];
-  links: Link[];
+  link?: Link; // the whole row opens this; leave out when there is no public page
 };
 
 export type Award = {
@@ -123,45 +122,38 @@ export const projects: Project[] = [
   {
     motif: "surgf",
     name: "surg+f",
-    tagline: "ctrl+f for surgical video",
-    dates: "2026",
-    caption: "**madhacks winner** · databricks prize track",
-    line: "search inside full-length surgery videos like text. i owned the **databricks pipeline**, including visual question answering and the database, across **50 full-length surgery videos**. featured on databricks' project gallery.",
+    affiliation: "madhacks · databricks prize track winner",
+    description: "search surgery videos in plain english and jump to the moment.",
+    proof: "i owned the databricks pipeline, including visual question answering and the database, across 50 full-length surgery videos. featured on databricks' project gallery.",
     tech: ["databricks", "python"],
-    links: [
-      { label: "github", href: "https://github.com/aadhibalaji/surg-f" },
-      { label: "databricks gallery", href: "https://students.dbx.community/gallery/surg-f" },
-    ],
+    link: { label: "open databricks gallery", href: "https://students.dbx.community/gallery/surg-f" },
   },
   {
     motif: "chameleon",
     name: "project chameleon",
-    tagline: "layout engine for ad design",
-    dates: "2026",
-    caption: "**top 3** · adobe university hackathon",
-    line: "a deterministic **plain-python** layout engine, no ai inside the engine. across **70 test layouts** in 10 real ad sizes it broke none of the layout rules.",
+    affiliation: "adobe university hackathon · top 3, finals in san jose",
+    description: "rebuilds one ad design for every size without stretching it.",
+    proof: "deterministic plain-python layout engine, no ai inside the engine. across 70 test layouts in 10 real ad sizes, it broke none of the layout rules.",
     tech: ["python"],
-    links: [],
+    // No public destination, on purpose.
   },
   {
     motif: "pickleiq",
     name: "pickleiq",
-    tagline: "ai pickleball coach",
-    dates: "apr · oct 2026",
-    caption: "**lead software & cloud engineer**",
-    line: "built with a **commercial pickleball facility** partner. ball tracking and coaching feedback from match video, served from aws.",
+    affiliation: "lead software & cloud engineer · apr · oct 2026",
+    description: "ai coach that tracks pickleball matches and gives feedback from video.",
+    proof: "built with a commercial pickleball facility partner and served from aws.",
     tech: ["aws", "docker", "claude"],
-    links: [{ label: "github", href: "https://github.com/aadhibalaji/PickleIQ" }],
+    link: { label: "open github", href: "https://github.com/aadhibalaji/PickleIQ" },
   },
   {
     motif: "turnbyturn",
     name: "turn by turn",
-    tagline: "rubik's cube shortest paths",
-    dates: "dec 2026 · in progress",
-    caption: "**graph theory** · visual demo in progress",
-    line: "modeling the cube as a graph and hunting shortest paths, from a full-bfs optimal 2x2 solver toward ida* with pattern databases on the 3x3. python algorithm, typescript visualizer.",
+    affiliation: "in progress · dec 2026",
+    description: "models a rubik's cube as a graph to find shortest solutions.",
+    proof: "from a full-bfs optimal 2x2 solver toward ida* with pattern databases on the 3x3.",
     tech: ["python", "typescript"],
-    links: [{ label: "github", href: "https://github.com/aadhibalaji/turnbyturn" }],
+    link: { label: "open github", href: "https://github.com/aadhibalaji/turnbyturn" },
   },
 ];
 
